@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20">
+  <link rel="stylesheet" href="assets/css/styles.css?v=32">
 </head>
 <body class="theme-violet">
   <header class="site-header">
@@ -152,43 +152,102 @@
           <h2 class="section__title" style="font-size: clamp(24px, 3.2vw, 34px);">Observation Essay Responses</h2>
         </div>
 
-        <article class="essay-card">
-          <h2>1. Multiple Intelligences &amp; Clear Learning Objectives</h2>
-          <p class="obs-prompt">What did you learn about teaching from this observation? Include at least one in-text citation from class readings. Was there clear evidence of questioning, student understanding, and learning goals?</p>
-          <p>I learned the use of the Multiple Intelligences Method through the teacher’s various teaching methods and assessments. Gardner says “that [the] differences [in the types of intelligences] challenge an educational system that assumes that everyone can learn the same materials in the same way and that a uniform, universal measure suffices to test student learning.”</p>
-          <p>The teacher demonstrated successfully having all six of his students learn the three parts of the day and the routine activities within them by using five of Gardner’s eight intelligences in the teachings, practices, and assessments: linguistic, logical-mathematical, spatial, bodily-kinesthetic, and interpersonal — times of day in numbers, images of the position of the sun and activities drawn on paper, matching written text, writing out vocabulary, acting out activities, and setting up dialog practices (teacher-to-student, student-to-student, and group dialog training). Questioning, student understanding, and learning goals were clearly evident as students ended the class able to recite the target language in dialog without notes.</p>
-        </article>
-        <article class="essay-card">
-          <h2>2. TESOL Strategies &amp; Engagement Ideas</h2>
-          <p class="obs-prompt">What have you learned from this observation that relates to your current TESOL class? Discuss two strategies from your current coursework and an area where engagement could be improved.</p>
-          <p>Halfway through the class, the teacher does a sort of verbal KWL chart — starting with the “K” part — prompting the students with “What do you do in the [time of day]?” Students take turns volunteering what they know and learned in English, serving as a recap/review. Toward the latter half of the class, the teacher verbally enters into the “H,” expanding the lesson by offering more vocabulary options for daily activities.</p>
-          <p>Learner engagement could be improved by featuring pairs in turn to do Q&amp;As in front of the whole class — this slight pressure and sense of friendly competition can make learning more memorable. TPR could also be used for pair work, where one student acts out an activity for the other to name — adding physical energy to an otherwise mostly sit-down class.</p>
-        </article>
-        <article class="essay-card">
-          <h2>3. Classroom Management &amp; Full Dialog Training</h2>
-          <p class="obs-prompt">Discuss in detail the classroom management of this particular lesson.</p>
-          <p>The seating in the classroom is a meeting/activities room arrangement rather than classic rows facing the teacher, allowing greater engagement because students face each other around larger tables. The teacher keeps students attentive by switching teaching methods throughout the lesson: instruction, pair practice, listening and speaking through repetition, reading, and writing.</p>
-          <p>He then returns to review the target language through listening and speaking again — first with him and then paired off for conversational practice, concluding without notes. This “Full Dialog Training” strategy shows adult students how they can immediately apply what they learn outside of class in real conversations about their daily routines.</p>
-        </article>
-        <article class="essay-card">
-          <h2>4. Low-Stress Informal Assessments</h2>
-          <p class="obs-prompt">Were there informal assessments during this lesson that prove understanding and clarity? Were they stressful? What would you add?</p>
-          <p>Informal assessment began within the first minutes as a pre-assessment when the teacher let students complete the word “morning” after writing only the first couple of letters on the whiteboard. Once familiar with the format, he let students call out “afternoon” and guess acted-out target words. The students were all smiles and laughter, showing the assessments were low-stress, paired with quick, constructive error correction that avoided embarrassing adult learners.</p>
-          <p>Additional informal assessments included matching “studies” games pairing times of day with activities for reading skills, a Fill-in-the-Blank worksheet for spelling and writing, and a memory-based Q&amp;A that brought laughter to the group — appealing across multiple intelligences and learning styles.</p>
-        </article>
-        <article class="essay-card">
-          <h2>5. Things to Remember — Pacing &amp; Grouping</h2>
-          <p class="obs-prompt">Is there something from this observation that really stands out? Give two or more examples and justify your reasoning.</p>
-          <p>Individual attention to each of the 6 students stood out, along with how the teacher varied the speed of teaching, drilling, and reviewing — starting very slowly and accelerating toward the latter half of the lesson. Even within a short 15-minute demo, he used two teamwork arrangements (pairs and groups of three), monitoring and correcting as needed without pressuring students if they reused familiar answers.</p>
-          <p>He also organized the three parts of the day into two digestible chunks: morning and afternoon together first, followed by night as a separate section afterward — allowing beginners to absorb the material cleanly in manageable portions.</p>
-        </article>
-        <article class="essay-card">
-          <h2>6. Teaching Methods &amp; Student-Centered Design</h2>
-          <p class="obs-prompt">What teaching methods did the teacher use? Were the methods student-centered? Give specific examples of the methods and techniques used.</p>
-          <p>The demo showcased a Low-TTT (Teacher Talk Time) teaching strategy for beginners combined with the Audio-Lingual Method: the teacher modeled the target language several times at the start, then had each student repeat around the room before concluding with a group recital. Combining these two methods allowed students to repeatedly hear and practice phrases from one another without constant teacher repetition — keeping the class student-centered, alert, and attentive.</p>
-          <p>The teacher also used strong visual aids by acting out each daily routine and pairing clock drawings with sun positions (“in the morning...”) and simple illustrations like a meal setting at 7:00 for “to eat breakfast,” reinforced with targeted drilling of associated phrases like “to/I wake up” and “at night.”</p>
-        </article>
-      </div>
+                <div class="forum-toolbar">
+          <span class="forum-toolbar__meta">&#9679; 6 Essay Responses &middot; Click Any Question to Expand</span>
+          <div class="forum-toolbar__actions">
+            <button type="button" class="btn btn--secondary btn--sm" id="obs-expand-all">Expand All</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="obs-collapse-all">Collapse All</button>
+            <button type="button" class="btn btn--primary btn--sm" id="obs-print">Print Report</button>
+          </div>
+        </div>
+
+        <div class="lp-stages">
+          <article class="lp-stage obs-accordion">
+            <div class="lp-stage__header">
+              <span class="lp-goal-num">Q1</span>
+              <div class="lp-stage__title-wrap">
+                <h3 class="lp-stage__title">1. Multiple Intelligences & Clear Learning Objectives</h3>
+              </div>
+              <button type="button" class="lp-stage__toggle" aria-expanded="true" aria-label="Toggle essay response">&#9662;</button>
+            </div>
+            <div class="lp-stage__body">
+              <p class="obs-prompt">What did you learn about teaching from this observation? Include at least one in-text citation from class readings. Was there clear evidence of questioning, student understanding, and learning goals?</p>
+                            <p>I learned the use of the Multiple Intelligences Method through the teacher’s various teaching methods and assessments. Gardner says “that [the] differences [in the types of intelligences] challenge an educational system that assumes that everyone can learn the same materials in the same way and that a uniform, universal measure suffices to test student learning.”</p>
+              <p>The teacher demonstrated successfully having all six of his students learn the three parts of the day and the routine activities within them by using five of Gardner’s eight intelligences in the teachings, practices, and assessments: linguistic, logical-mathematical, spatial, bodily-kinesthetic, and interpersonal — times of day in numbers, images of the position of the sun and activities drawn on paper, matching written text, writing out vocabulary, acting out activities, and setting up dialog practices (teacher-to-student, student-to-student, and group dialog training). Questioning, student understanding, and learning goals were clearly evident as students ended the class able to recite the target language in dialog without notes.</p>
+            </div>
+          </article>
+          <article class="lp-stage obs-accordion is-collapsed">
+            <div class="lp-stage__header">
+              <span class="lp-goal-num">Q2</span>
+              <div class="lp-stage__title-wrap">
+                <h3 class="lp-stage__title">2. TESOL Strategies & Engagement Ideas</h3>
+              </div>
+              <button type="button" class="lp-stage__toggle" aria-expanded="false" aria-label="Toggle essay response">&#9662;</button>
+            </div>
+            <div class="lp-stage__body">
+              <p class="obs-prompt">What have you learned from this observation that relates to your current TESOL class? Discuss two strategies from your current coursework and an area where engagement could be improved.</p>
+                            <p>Halfway through the class, the teacher does a sort of verbal KWL chart — starting with the “K” part — prompting the students with “What do you do in the [time of day]?” Students take turns volunteering what they know and learned in English, serving as a recap/review. Toward the latter half of the class, the teacher verbally enters into the “H,” expanding the lesson by offering more vocabulary options for daily activities.</p>
+              <p>Learner engagement could be improved by featuring pairs in turn to do Q&amp;As in front of the whole class — this slight pressure and sense of friendly competition can make learning more memorable. TPR could also be used for pair work, where one student acts out an activity for the other to name — adding physical energy to an otherwise mostly sit-down class.</p>
+            </div>
+          </article>
+          <article class="lp-stage obs-accordion is-collapsed">
+            <div class="lp-stage__header">
+              <span class="lp-goal-num">Q3</span>
+              <div class="lp-stage__title-wrap">
+                <h3 class="lp-stage__title">3. Classroom Management & Full Dialog Training</h3>
+              </div>
+              <button type="button" class="lp-stage__toggle" aria-expanded="false" aria-label="Toggle essay response">&#9662;</button>
+            </div>
+            <div class="lp-stage__body">
+              <p class="obs-prompt">Discuss in detail the classroom management of this particular lesson.</p>
+                            <p>The seating in the classroom is a meeting/activities room arrangement rather than classic rows facing the teacher, allowing greater engagement because students face each other around larger tables. The teacher keeps students attentive by switching teaching methods throughout the lesson: instruction, pair practice, listening and speaking through repetition, reading, and writing.</p>
+              <p>He then returns to review the target language through listening and speaking again — first with him and then paired off for conversational practice, concluding without notes. This “Full Dialog Training” strategy shows adult students how they can immediately apply what they learn outside of class in real conversations about their daily routines.</p>
+            </div>
+          </article>
+          <article class="lp-stage obs-accordion is-collapsed">
+            <div class="lp-stage__header">
+              <span class="lp-goal-num">Q4</span>
+              <div class="lp-stage__title-wrap">
+                <h3 class="lp-stage__title">4. Low-Stress Informal Assessments</h3>
+              </div>
+              <button type="button" class="lp-stage__toggle" aria-expanded="false" aria-label="Toggle essay response">&#9662;</button>
+            </div>
+            <div class="lp-stage__body">
+              <p class="obs-prompt">Were there informal assessments during this lesson that prove understanding and clarity? Were they stressful? What would you add?</p>
+                            <p>Informal assessment began within the first minutes as a pre-assessment when the teacher let students complete the word “morning” after writing only the first couple of letters on the whiteboard. Once familiar with the format, he let students call out “afternoon” and guess acted-out target words. The students were all smiles and laughter, showing the assessments were low-stress, paired with quick, constructive error correction that avoided embarrassing adult learners.</p>
+              <p>Additional informal assessments included matching “studies” games pairing times of day with activities for reading skills, a Fill-in-the-Blank worksheet for spelling and writing, and a memory-based Q&amp;A that brought laughter to the group — appealing across multiple intelligences and learning styles.</p>
+            </div>
+          </article>
+          <article class="lp-stage obs-accordion is-collapsed">
+            <div class="lp-stage__header">
+              <span class="lp-goal-num">Q5</span>
+              <div class="lp-stage__title-wrap">
+                <h3 class="lp-stage__title">5. Things to Remember — Pacing & Grouping</h3>
+              </div>
+              <button type="button" class="lp-stage__toggle" aria-expanded="false" aria-label="Toggle essay response">&#9662;</button>
+            </div>
+            <div class="lp-stage__body">
+              <p class="obs-prompt">Is there something from this observation that really stands out? Give two or more examples and justify your reasoning.</p>
+                            <p>Individual attention to each of the 6 students stood out, along with how the teacher varied the speed of teaching, drilling, and reviewing — starting very slowly and accelerating toward the latter half of the lesson. Even within a short 15-minute demo, he used two teamwork arrangements (pairs and groups of three), monitoring and correcting as needed without pressuring students if they reused familiar answers.</p>
+              <p>He also organized the three parts of the day into two digestible chunks: morning and afternoon together first, followed by night as a separate section afterward — allowing beginners to absorb the material cleanly in manageable portions.</p>
+            </div>
+          </article>
+          <article class="lp-stage obs-accordion is-collapsed">
+            <div class="lp-stage__header">
+              <span class="lp-goal-num">Q6</span>
+              <div class="lp-stage__title-wrap">
+                <h3 class="lp-stage__title">6. Teaching Methods & Student-Centered Design</h3>
+              </div>
+              <button type="button" class="lp-stage__toggle" aria-expanded="false" aria-label="Toggle essay response">&#9662;</button>
+            </div>
+            <div class="lp-stage__body">
+              <p class="obs-prompt">What teaching methods did the teacher use? Were the methods student-centered? Give specific examples of the methods and techniques used.</p>
+                            <p>The demo showcased a Low-TTT (Teacher Talk Time) teaching strategy for beginners combined with the Audio-Lingual Method: the teacher modeled the target language several times at the start, then had each student repeat around the room before concluding with a group recital. Combining these two methods allowed students to repeatedly hear and practice phrases from one another without constant teacher repetition — keeping the class student-centered, alert, and attentive.</p>
+              <p>The teacher also used strong visual aids by acting out each daily routine and pairing clock drawings with sun positions (“in the morning...”) and simple illustrations like a meal setting at 7:00 for “to eat breakfast,” reinforced with targeted drilling of associated phrases like “to/I wake up” and “at night.”</p>
+            </div>
+          </article>
+        </div>
+</div>
     </section>
   </main>
 
@@ -223,6 +282,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20"></script>
+  <script src="assets/js/main.js?v=33"></script>
 </body>
 </html>

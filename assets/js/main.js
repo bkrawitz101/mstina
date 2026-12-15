@@ -195,22 +195,149 @@ document.addEventListener('DOMContentLoaded', () => {
     updateProgress();
   }
 
-  // Click-to-pronounce vocabulary chips (Web Speech API)
+  // Click-to-pronounce vocabulary chips (prefers natural neural voices, with optional MP3 override)
   const vocabChips = document.querySelectorAll('.vocab-chip');
-  if (vocabChips.length > 0 && 'speechSynthesis' in window) {
+  if (vocabChips.length > 0) {
+    let cachedVoice = null;
+    const pickNaturalVoice = () => {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+
+      // Priority order: warm, natural neural English voices over robotic system voices
+      const preferred = [
+        /Microsoft\s+(Jenny|Aria|Ana|Michelle).*Online.*Natural/i,
+        /Google US English/i,
+        /Ava\s*\(Premium\)/i,
+        /Zoe\s*\(Premium\)/i,
+        /Siri/i,
+        /Samantha\s*\(Enhanced\)/i,
+        /Karen\s*\(Enhanced\)/i,
+        /Allison\s*\(Enhanced\)/i,
+        /Google UK English Female/i,
+      ];
+      for (const rx of preferred) {
+        const match = voices.find((v) => rx.test(v.name));
+        if (match) return match;
+      }
+      // Fallback: any en-US non-novelty voice
+      const robotic = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Fred|Good News|Jester|Junior|Kathy|Organ|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox/i;
+      return (
+        voices.find((v) => v.lang === 'en-US' && !robotic.test(v.name)) ||
+        voices.find((v) => v.lang && v.lang.startsWith('en') && !robotic.test(v.name)) ||
+        null
+      );
+    };
+
+    if ('speechSynthesis' in window) {
+      cachedVoice = pickNaturalVoice();
+      window.speechSynthesis.onvoiceschanged = () => {
+        cachedVoice = pickNaturalVoice();
+      };
+    }
+
     vocabChips.forEach((chip) => {
       chip.addEventListener('click', () => {
         const phrase = chip.getAttribute('data-speak') || chip.textContent.trim();
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(phrase);
-        utterance.lang = 'en-US';
-        utterance.rate = 0.92;
+        const audioSrc = chip.getAttribute('data-audio');
+
         vocabChips.forEach((c) => c.classList.remove('is-speaking'));
         chip.classList.add('is-speaking');
-        utterance.onend = () => chip.classList.remove('is-speaking');
-        utterance.onerror = () => chip.classList.remove('is-speaking');
-        window.speechSynthesis.speak(utterance);
+
+        if (audioSrc) {
+          const audio = new Audio(audioSrc);
+          audio.onended = () => chip.classList.remove('is-speaking');
+          audio.onerror = () => chip.classList.remove('is-speaking');
+          audio.play().catch(() => chip.classList.remove('is-speaking'));
+          return;
+        }
+
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(phrase);
+          utterance.lang = 'en-US';
+          const voice = cachedVoice || pickNaturalVoice();
+          if (voice) utterance.voice = voice;
+          utterance.rate = 0.95;
+          utterance.pitch = 1.04;
+          utterance.onend = () => chip.classList.remove('is-speaking');
+          utterance.onerror = () => chip.classList.remove('is-speaking');
+          window.speechSynthesis.speak(utterance);
+        }
       });
     });
+  }
+
+  // Cartoon Forum / Discussion Thread: filter & Read Full Post toggles
+  const chatPosts = document.querySelectorAll('.chat-post');
+  if (chatPosts.length > 0) {
+    document.querySelectorAll('.chat-more-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const post = btn.closest('.chat-post');
+        if (!post) return;
+        const clamped = post.classList.toggle('is-clamped');
+        btn.textContent = clamped ? 'Read Full Post ▾' : 'Show Less ▴';
+      });
+    });
+
+    const filterBtns = document.querySelectorAll('.forum-filter-btn');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-filter');
+        filterBtns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        chatPosts.forEach((post) => {
+          if (mode === 'tina') {
+            post.classList.toggle('is-hidden', !post.classList.contains('chat-post--tina'));
+          } else {
+            post.classList.remove('is-hidden');
+          }
+        });
+      });
+    });
+
+    const toggleAllBtn = document.getElementById('forum-toggle-all');
+    if (toggleAllBtn) {
+      let expandedAll = false;
+      toggleAllBtn.addEventListener('click', () => {
+        expandedAll = !expandedAll;
+        document.querySelectorAll('.chat-post--collapsible').forEach((post) => {
+          post.classList.toggle('is-clamped', !expandedAll);
+          const btn = post.querySelector('.chat-more-btn');
+          if (btn) btn.textContent = expandedAll ? 'Show Less ▴' : 'Read Full Post ▾';
+        });
+        toggleAllBtn.textContent = expandedAll ? 'Collapse Long Posts' : 'Expand All Posts';
+      });
+    }
+  }
+
+  // Observation Report Essay Accordion toolbar (header click is already handled by .lp-stage above)
+  const obsCards = document.querySelectorAll('.obs-accordion');
+  if (obsCards.length > 0) {
+    const expBtn = document.getElementById('obs-expand-all');
+    const colBtn = document.getElementById('obs-collapse-all');
+    const prtBtn = document.getElementById('obs-print');
+
+    if (expBtn) {
+      expBtn.addEventListener('click', () => {
+        obsCards.forEach((c) => {
+          c.classList.remove('is-collapsed');
+          const b = c.querySelector('.lp-stage__toggle');
+          if (b) b.setAttribute('aria-expanded', 'true');
+        });
+      });
+    }
+    if (colBtn) {
+      colBtn.addEventListener('click', () => {
+        obsCards.forEach((c) => {
+          c.classList.add('is-collapsed');
+          const b = c.querySelector('.lp-stage__toggle');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+    if (prtBtn) {
+      prtBtn.addEventListener('click', () => window.print());
+    }
   }
 });
